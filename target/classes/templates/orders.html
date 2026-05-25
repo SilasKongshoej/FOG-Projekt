@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+<title>4 Things Plus</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="../public/css/styles.css" th:href="@{/css/styles.css}" rel="stylesheet"/>
+</head>
+
+<body>
+<h1> Welcome, <span th:text="${session.currentUser.username}"></span></h1>
+<h2>Your tasks</h2>
+<p>Her er de.......</p>
+
+<table>
+    <thead>
+    <tr>
+        <th>Item</th>
+        <th>Action</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="order: ${orderList}">
+        <td th:text="${order.id}"></td>
+        <td><button type="submit">Edit</button></td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>
