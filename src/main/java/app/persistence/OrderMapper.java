@@ -61,7 +61,7 @@ public class OrderMapper
                 ResultSet rs = ps.getGeneratedKeys();
                 rs.next();
                 int newId = rs.getInt(1);
-                newOrder = new Order(newId, userId);
+                newOrder = new Order(newId, userId, materialId);
             } else
             {
                 throw new DatabaseException("Fejl under indsætning af ordre: " + orderId);
@@ -135,7 +135,7 @@ public class OrderMapper
             if (rs.next())
             {
                 int orderID = rs.getInt("order_id");
-                int userId = rs.getInt("user_id")
+                int userId = rs.getInt("user_id");
                 int materialId = rs.getInt("material_id");
                 order = new Order(orderId, userId, materialId);
             }
